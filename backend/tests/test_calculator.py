@@ -27,7 +27,6 @@ def test_rejects_code() -> None:
         calculate("__import__('os').getcwd()")
 
 
-# [직접 써 보기 2-1] 위 테스트를 보고, "2 ** 10"도 ValueError가 나는지 확인하는 테스트를 써요.
 def test_rejects_power() -> None:
     with pytest.raises(ValueError):
         calculate("2 ** 10")

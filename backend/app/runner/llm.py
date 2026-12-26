@@ -41,10 +41,3 @@ class MockLLM(LLMClient):
 
         # 규칙 ③: 그 밖에는 받은 말을 그대로 따라 해요.
         return Message(role="assistant", content=f"(mock) {last.content}")
-
-
-# 늘 계산기만 부르는 가짜 LLM이에요. 최종 답을 하지 않아요.
-class AlwaysCalculateLLM(LLMClient):
-    def chat(self, messages: list[Message], tools: list[Tool]) -> Message:
-        call = ToolCall(name="calculator", arguments={"expression": "2 + 3"})
-        return Message(role="assistant", tool_call=call)

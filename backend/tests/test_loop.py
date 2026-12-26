@@ -1,6 +1,7 @@
-from app.runner.llm import AlwaysCalculateLLM, MockLLM
+from app.runner.llm import LLMClient, MockLLM
 from app.runner.loop import run_agent
-from app.runner.tools import TOOLS
+from app.runner.messages import Message, ToolCall
+from app.runner.tools import TOOLS, Tool
 
 PROMPT = "You are a helpful assistant."
 
@@ -24,7 +25,6 @@ def test_plain_message_takes_one_step() -> None:
     assert len(result.steps) == 1
 
 
-# [직접 써 보기 5-2] "계산: 1 / 0"의 최종 답이 "결과: error: division by zero"인지 확인해요.
 def test_division_by_zero() -> None:
     result = run_agent(MockLLM(), PROMPT, "계산: 1 / 0", max_steps=5, tools=TOOLS)
 
@@ -60,6 +60,13 @@ def test_count_chars() -> None:
     assert result.output == "결과: 5"
     assert len(result.steps) == 2
     assert result.steps[0].tool_result == "5"
+
+
+# 늘 계산기만 부르는 가짜 LLM이에요. 최종 답을 하지 않아요.
+class AlwaysCalculateLLM(LLMClient):
+    def chat(self, messages: list[Message], tools: list[Tool]) -> Message:
+        call = ToolCall(name="calculator", arguments={"expression": "2 + 3"})
+        return Message(role="assistant", tool_call=call)
 
 
 def test_stops_llm_that_never_answers() -> None:

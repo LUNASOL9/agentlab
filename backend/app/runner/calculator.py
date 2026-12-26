@@ -8,7 +8,6 @@ OPERATORS = {
     ast.Sub: operator.sub,  # -
     ast.Mult: operator.mul,  # *
     ast.Div: operator.truediv,  # /
-    # [직접 써 보기 2-2] 위 줄처럼 -, *, / 세 줄을 써요. (가이드의 표 참고)
 }
 
 
