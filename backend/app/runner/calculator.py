@@ -17,6 +17,10 @@ OPERATORS = {
 # "__import__('os').remove('파일')" 같은 코드가 섞여 있으면 그것까지 실행되거든요.
 # 그래서 식을 나무 모양(AST)으로 읽은 다음, 허락한 것만 직접 계산해요.
 def calculate(expression: str) -> str:
+
+    if len(expression) > 100:
+        raise ValueError("expression is too long")
+
     # mode="eval": 식 하나로 읽어요. 식이 아니면(예: "2 +") SyntaxError가 나요.
     tree = ast.parse(expression, mode="eval")
     # tree.body: 나무의 맨 위 마디예요. 여기서부터 계산해요.

@@ -17,12 +17,22 @@ class Tool(BaseModel):
     function: Callable[..., str]
 
 
+def count_chars(text: str) -> str:
+    """문자열의 길이를 계산하는 도구 함수"""
+    return str(len(text))
+
+
 # 지금 쓸 수 있는 도구 목록이에요. 새 도구를 만들면 여기에 넣어요.
 TOOLS = [
     Tool(
         name="calculator",
         description="사칙연산 식을 계산해요. 예: (2 + 3) * 4",
         function=calculate,
+    ),
+    Tool(
+        name="count_chars",
+        description="글자 수를 세요. 예: hello → 5",
+        function=count_chars,
     ),
 ]
 
