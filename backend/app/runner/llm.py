@@ -34,5 +34,17 @@ class MockLLM(LLMClient):
             call = ToolCall(name="calculator", arguments={"expression": expression})
             return Message(role="assistant", tool_call=call)
 
+        if last.content.startswith("글자 수:") and "count_chars" in tool_names:
+            text = last.content.removeprefix("글자 수:").strip()
+            call = ToolCall(name="count_chars", arguments={"text": text})
+            return Message(role="assistant", tool_call=call)
+
         # 규칙 ③: 그 밖에는 받은 말을 그대로 따라 해요.
         return Message(role="assistant", content=f"(mock) {last.content}")
+
+
+# 늘 계산기만 부르는 가짜 LLM이에요. 최종 답을 하지 않아요.
+class AlwaysCalculateLLM(LLMClient):
+    def chat(self, messages: list[Message], tools: list[Tool]) -> Message:
+        call = ToolCall(name="calculator", arguments={"expression": "2 + 3"})
+        return Message(role="assistant", tool_call=call)
